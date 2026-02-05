@@ -3,58 +3,67 @@
 import { forwardRef, HTMLAttributes } from 'react';
 import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { cardHover, cardInteractive, easing, duration } from '@/lib/design-system';
+import { cardInteractive } from '@/lib/design-system';
 
-type CardVariant = 'default' | 'elevated' | 'outlined' | 'interactive' | 'glass' | 'accent';
+type CardVariant = 'default' | 'elevated' | 'outlined' | 'interactive' | 'glass' | 'accent' | 'metric';
 type CardPadding = 'none' | 'sm' | 'md' | 'lg';
+type AccentColor = 'blue' | 'teal' | 'violet' | 'magenta' | 'none';
 
 interface BaseCardProps {
   variant?: CardVariant;
   padding?: CardPadding;
+  accentColor?: AccentColor;
 }
 
 type CardProps = BaseCardProps & Omit<HTMLAttributes<HTMLDivElement>, 'onAnimationStart' | 'onDragStart' | 'onDragEnd' | 'onDrag'>;
 
-// Modern glassmorphism card variants - clean, no colored borders
+// Premium solid card variants with multi-layered shadows
 const variants: Record<string, string> = {
   default: [
-    'bg-white/90',
-    'backdrop-blur-sm',
-    'border border-white/60',
-    'shadow-[0_2px_8px_rgba(0,51,141,0.04),0_1px_2px_rgba(0,0,0,0.02)]',
+    'bg-white',
+    'border border-[rgba(0,51,141,0.06)]',
+    'shadow-[0_0_0_1px_rgba(0,51,141,0.02),0_1px_2px_rgba(0,0,0,0.02),0_4px_8px_rgba(0,51,141,0.04),0_12px_24px_rgba(0,51,141,0.06)]',
   ].join(' '),
   elevated: [
-    'bg-white/95',
-    'backdrop-blur-sm',
-    'border border-white/70',
-    'shadow-[0_4px_16px_rgba(0,51,141,0.06),0_2px_4px_rgba(0,0,0,0.03)]',
+    'bg-white',
+    'border border-[rgba(0,51,141,0.06)]',
+    'shadow-[0_0_0_1px_rgba(0,51,141,0.02),0_2px_4px_rgba(0,0,0,0.02),0_8px_16px_rgba(0,51,141,0.06),0_24px_48px_rgba(0,51,141,0.08)]',
   ].join(' '),
   outlined: [
-    'bg-white/80',
-    'backdrop-blur-sm',
-    'border border-gray-200/80',
+    'bg-white',
+    'border border-gray-200',
     'shadow-none',
   ].join(' '),
   interactive: [
-    'bg-white/90',
-    'backdrop-blur-sm',
-    'border border-white/60',
+    'bg-white',
+    'border border-[rgba(0,51,141,0.06)]',
     'cursor-pointer',
-    'shadow-[0_2px_8px_rgba(0,51,141,0.04),0_1px_2px_rgba(0,0,0,0.02)]',
-    'hover:bg-white hover:shadow-[0_8px_24px_rgba(0,51,141,0.08),0_2px_6px_rgba(0,0,0,0.03)]',
+    'shadow-[0_0_0_1px_rgba(0,51,141,0.02),0_1px_2px_rgba(0,0,0,0.02),0_4px_8px_rgba(0,51,141,0.04),0_12px_24px_rgba(0,51,141,0.06)]',
   ].join(' '),
   glass: [
-    'bg-white/70',
-    'backdrop-blur-[24px] backdrop-saturate-[180%]',
-    'border border-white/60',
-    'shadow-[0_4px_24px_rgba(0,51,141,0.06),0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]',
+    'bg-white',
+    'border border-[rgba(0,51,141,0.06)]',
+    'shadow-[0_0_0_1px_rgba(0,51,141,0.02),0_1px_2px_rgba(0,0,0,0.02),0_4px_8px_rgba(0,51,141,0.04),0_12px_24px_rgba(0,51,141,0.06)]',
   ].join(' '),
   accent: [
-    'bg-white/95',
-    'backdrop-blur-sm',
-    'border border-white/80',
-    'shadow-[0_4px_20px_rgba(0,51,141,0.08),0_2px_4px_rgba(0,0,0,0.03)]',
+    'bg-white',
+    'border border-[rgba(0,51,141,0.08)]',
+    'shadow-[0_0_0_1px_rgba(0,51,141,0.02),0_2px_4px_rgba(0,0,0,0.02),0_8px_16px_rgba(0,51,141,0.06),0_20px_40px_rgba(0,51,141,0.08)]',
   ].join(' '),
+  metric: [
+    'bg-white',
+    'border border-[rgba(0,51,141,0.06)]',
+    'shadow-[0_0_0_1px_rgba(0,51,141,0.02),0_1px_2px_rgba(0,0,0,0.02),0_4px_8px_rgba(0,51,141,0.04),0_12px_24px_rgba(0,51,141,0.06)]',
+    'overflow-hidden',
+  ].join(' '),
+};
+
+const accentColors: Record<AccentColor, string> = {
+  blue: 'before:bg-[#00338D]',
+  teal: 'before:bg-[#00A3A1]',
+  violet: 'before:bg-[#483698]',
+  magenta: 'before:bg-[#7D2248]',
+  none: '',
 };
 
 const paddingStyles: Record<string, string> = {
@@ -65,8 +74,16 @@ const paddingStyles: Record<string, string> = {
 };
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ className, variant = 'default', padding = 'md', children, ...props }, ref) => {
+  ({ className, variant = 'default', padding = 'md', accentColor = 'none', children, ...props }, ref) => {
     const isInteractive = variant === 'interactive';
+    const isMetric = variant === 'metric';
+    const hasAccent = accentColor !== 'none' || isMetric;
+    
+    const accentClasses = hasAccent ? cn(
+      'relative',
+      'before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1',
+      accentColor !== 'none' ? accentColors[accentColor] : accentColors['blue']
+    ) : '';
     
     if (isInteractive) {
       return (
@@ -77,15 +94,16 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           whileHover="hover"
           whileTap="tap"
           className={cn(
-            'rounded-2xl transition-all',
+            'rounded-2xl',
+            'transition-all duration-200 ease-out',
+            'hover:border-[rgba(0,51,141,0.1)]',
+            'hover:shadow-[0_0_0_1px_rgba(0,51,141,0.04),0_2px_4px_rgba(0,0,0,0.02),0_8px_16px_rgba(0,51,141,0.06),0_24px_48px_rgba(0,51,141,0.08)]',
+            'hover:-translate-y-[1px]',
             variants[variant],
             paddingStyles[padding],
+            accentClasses,
             className
           )}
-          style={{ 
-            transitionDuration: '250ms',
-            transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
           {...(props as HTMLMotionProps<'div'>)}
         >
           {children}
@@ -100,6 +118,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           'rounded-2xl',
           variants[variant],
           paddingStyles[padding],
+          accentClasses,
           className
         )}
         {...props}
@@ -129,7 +148,7 @@ export const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadi
     <h3
       ref={ref}
       className={cn(
-        'text-[17px] font-semibold text-gray-900 tracking-[-0.01em] leading-tight',
+        'text-[17px] font-semibold text-[#111827] tracking-[-0.015em] leading-tight',
         className
       )}
       {...props}
@@ -142,7 +161,7 @@ export const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<H
   ({ className, ...props }, ref) => (
     <p
       ref={ref}
-      className={cn('text-sm text-gray-500 leading-relaxed', className)}
+      className={cn('text-sm text-[#6B7280] leading-relaxed', className)}
       {...props}
     />
   )
@@ -169,3 +188,24 @@ export const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEleme
   )
 );
 CardFooter.displayName = 'CardFooter';
+
+// Metric value component for dashboard cards
+export const CardMetric = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { value: string | number; trend?: { value: string; positive?: boolean } }>(
+  ({ className, value, trend, ...props }, ref) => (
+    <div ref={ref} className={cn('', className)} {...props}>
+      <p className="text-[36px] font-bold text-[#111827] tracking-[-0.03em] tabular-nums leading-none">
+        {value}
+      </p>
+      {trend && (
+        <p className={cn(
+          'mt-2 text-[13px] font-medium flex items-center gap-1',
+          trend.positive ? 'text-[#059669]' : 'text-[#DC2626]'
+        )}>
+          <span>{trend.positive ? '↑' : '↓'}</span>
+          {trend.value}
+        </p>
+      )}
+    </div>
+  )
+);
+CardMetric.displayName = 'CardMetric';

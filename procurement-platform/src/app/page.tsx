@@ -8,7 +8,6 @@ import {
   FileText,
   ClipboardCheck,
   ArrowRight,
-  TrendingUp,
   Clock,
   CheckCircle,
   AlertTriangle,
@@ -16,10 +15,10 @@ import {
 import { Shell, PageHeader } from '@/components/layout';
 import { Card, CardContent, Table, StatusBadge, Badge } from '@/components/ui';
 import { useIntakeStore, useRedlinerStore, useRfpStore, useObligationsStore } from '@/store';
-import { staggerContainer, staggerItem, cardHover } from '@/lib/design-system';
-import { formatCurrency, formatDate } from '@/lib/design-system';
+import { staggerContainer, staggerItem } from '@/lib/design-system';
+import { formatCurrency } from '@/lib/design-system';
 
-// Agent cards with KPMG brand accent colors for icons only
+// Agent cards with KPMG brand accent colors
 const agents = [
   {
     id: 'intake',
@@ -27,8 +26,8 @@ const agents = [
     description: 'Submit and track procurement requests with smart routing',
     icon: FileInput,
     href: '/intake',
-    textColor: 'text-kpmg-teal',
-    iconBg: 'bg-gradient-to-br from-kpmg-teal/15 to-kpmg-teal/5',
+    iconColor: '#00A3A1',
+    iconContainerClass: 'icon-container teal',
   },
   {
     id: 'redliner',
@@ -36,8 +35,8 @@ const agents = [
     description: 'AI-powered contract analysis with inline redlines',
     icon: FileEdit,
     href: '/contract-redliner',
-    textColor: 'text-kpmg-magenta',
-    iconBg: 'bg-gradient-to-br from-kpmg-magenta/15 to-kpmg-magenta/5',
+    iconColor: '#7D2248',
+    iconContainerClass: 'icon-container magenta',
   },
   {
     id: 'rfp',
@@ -45,8 +44,8 @@ const agents = [
     description: 'Create professional RFPs with AI assistance',
     icon: FileText,
     href: '/rfp-generator',
-    textColor: 'text-kpmg-violet',
-    iconBg: 'bg-gradient-to-br from-kpmg-violet/15 to-kpmg-violet/5',
+    iconColor: '#483698',
+    iconContainerClass: 'icon-container violet',
   },
   {
     id: 'obligations',
@@ -54,8 +53,8 @@ const agents = [
     description: 'Monitor contract obligations and compliance',
     icon: ClipboardCheck,
     href: '/obligations',
-    textColor: 'text-kpmg-blue',
-    iconBg: 'bg-gradient-to-br from-kpmg-blue/15 to-kpmg-blue/5',
+    iconColor: '#00338D',
+    iconContainerClass: 'icon-container blue',
   },
 ];
 
@@ -86,7 +85,7 @@ export default function DashboardPage() {
         description="Overview of your procurement activities"
       />
 
-      {/* Stats Cards - Glass style with icon color only */}
+      {/* Stats Cards - Premium metric cards */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -94,56 +93,56 @@ export default function DashboardPage() {
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8"
       >
         <motion.div variants={staggerItem}>
-          <Card variant="glass" padding="md">
+          <Card variant="metric" accentColor="blue" padding="md">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 bg-gradient-to-br from-kpmg-blue/15 to-kpmg-blue/5 rounded-xl flex items-center justify-center">
-                <Clock className="w-5 h-5 text-kpmg-blue" />
+              <div className="icon-container blue">
+                <Clock className="w-6 h-6" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-[13px] text-gray-500">Pending Requests</p>
-                <p className="text-2xl font-bold text-gray-900 tracking-tight">{pendingRequests}</p>
+                <p className="text-[13px] text-[#6B7280] font-medium">Pending Requests</p>
+                <p className="text-[32px] font-bold text-[#111827] tracking-[-0.03em] tabular-nums leading-none mt-1">{pendingRequests}</p>
               </div>
             </div>
           </Card>
         </motion.div>
 
         <motion.div variants={staggerItem}>
-          <Card variant="glass" padding="md">
+          <Card variant="metric" accentColor="magenta" padding="md">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 bg-gradient-to-br from-kpmg-magenta/15 to-kpmg-magenta/5 rounded-xl flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5 text-kpmg-magenta" />
+              <div className="icon-container magenta">
+                <AlertTriangle className="w-6 h-6" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-[13px] text-gray-500">Overdue Obligations</p>
-                <p className="text-2xl font-bold text-gray-900 tracking-tight">{overdueObligations}</p>
+                <p className="text-[13px] text-[#6B7280] font-medium">Overdue Obligations</p>
+                <p className="text-[32px] font-bold text-[#111827] tracking-[-0.03em] tabular-nums leading-none mt-1">{overdueObligations}</p>
               </div>
             </div>
           </Card>
         </motion.div>
 
         <motion.div variants={staggerItem}>
-          <Card variant="glass" padding="md">
+          <Card variant="metric" accentColor="violet" padding="md">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 bg-gradient-to-br from-kpmg-violet/15 to-kpmg-violet/5 rounded-xl flex items-center justify-center">
-                <FileEdit className="w-5 h-5 text-kpmg-violet" />
+              <div className="icon-container violet">
+                <FileEdit className="w-6 h-6" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-[13px] text-gray-500">Draft Contracts</p>
-                <p className="text-2xl font-bold text-gray-900 tracking-tight">{draftContracts}</p>
+                <p className="text-[13px] text-[#6B7280] font-medium">Draft Contracts</p>
+                <p className="text-[32px] font-bold text-[#111827] tracking-[-0.03em] tabular-nums leading-none mt-1">{draftContracts}</p>
               </div>
             </div>
           </Card>
         </motion.div>
 
         <motion.div variants={staggerItem}>
-          <Card variant="glass" padding="md">
+          <Card variant="metric" accentColor="teal" padding="md">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 bg-gradient-to-br from-kpmg-teal/15 to-kpmg-teal/5 rounded-xl flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-kpmg-teal" />
+              <div className="icon-container teal">
+                <CheckCircle className="w-6 h-6" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-[13px] text-gray-500">Active RFPs</p>
-                <p className="text-2xl font-bold text-gray-900 tracking-tight">{draftRfps}</p>
+                <p className="text-[13px] text-[#6B7280] font-medium">Active RFPs</p>
+                <p className="text-[32px] font-bold text-[#111827] tracking-[-0.03em] tabular-nums leading-none mt-1">{draftRfps}</p>
               </div>
             </div>
           </Card>
@@ -152,34 +151,32 @@ export default function DashboardPage() {
 
       {/* Agent Cards */}
       <div className="mb-8">
-        <h2 className="text-[15px] font-semibold text-gray-900 mb-4 tracking-[-0.01em]">AI Agents</h2>
+        <h2 className="text-[15px] font-semibold text-[#111827] mb-4 tracking-[-0.015em]">AI Agents</h2>
         <motion.div
           initial="hidden"
           animate="visible"
           variants={staggerContainer}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
         >
           {agents.map((agent) => {
             const Icon = agent.icon;
             return (
               <motion.div key={agent.id} variants={staggerItem}>
                 <Link href={agent.href}>
-                  <Card variant="glass" padding="lg" className="h-full group cursor-pointer hover:bg-white/80 hover:shadow-[0_8px_32px_rgba(0,51,141,0.1),0_2px_4px_rgba(0,0,0,0.04)] transition-all duration-300">
+                  <Card variant="interactive" padding="lg" className="h-full group">
                     <CardContent>
-                      <div
-                        className={`w-12 h-12 ${agent.iconBg} rounded-xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105`}
-                      >
-                        <Icon className={`w-6 h-6 ${agent.textColor}`} />
+                      <div className={`${agent.iconContainerClass} mb-4 group-hover:scale-105 transition-transform duration-200`}>
+                        <Icon className="w-6 h-6" strokeWidth={1.75} />
                       </div>
-                      <h3 className="font-semibold text-gray-900 mb-1.5 tracking-[-0.01em]">
+                      <h3 className="font-semibold text-[#111827] mb-1.5 tracking-[-0.015em]">
                         {agent.name}
                       </h3>
-                      <p className="text-[13px] text-gray-500 mb-4 leading-relaxed">
+                      <p className="text-[13px] text-[#6B7280] mb-4 leading-relaxed">
                         {agent.description}
                       </p>
-                      <div className="flex items-center text-kpmg-blue text-[13px] font-medium group-hover:translate-x-0.5 transition-transform">
+                      <div className="flex items-center text-[#00338D] text-[13px] font-medium group-hover:translate-x-0.5 transition-transform duration-150">
                         Launch agent
-                        <ArrowRight className="w-4 h-4 ml-1" />
+                        <ArrowRight className="w-4 h-4 ml-1" strokeWidth={1.75} />
                       </div>
                     </CardContent>
                   </Card>
@@ -195,12 +192,12 @@ export default function DashboardPage() {
         {/* Recent Requests */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[15px] font-semibold text-gray-900 tracking-[-0.01em]">
+            <h2 className="text-[15px] font-semibold text-[#111827] tracking-[-0.015em]">
               Recent Intake Requests
             </h2>
             <Link
               href="/intake"
-              className="text-[13px] text-kpmg-blue hover:text-kpmg-blue-600 font-medium transition-colors"
+              className="text-[13px] text-[#00338D] hover:text-[#002b70] font-medium transition-colors duration-150"
             >
               View all
             </Link>
@@ -212,7 +209,7 @@ export default function DashboardPage() {
                 {
                   key: 'budget',
                   label: 'Budget',
-                  render: (value) => formatCurrency(value as number),
+                  render: (value) => <span className="tabular-nums">{formatCurrency(value as number)}</span>,
                 },
                 {
                   key: 'status',
@@ -226,10 +223,10 @@ export default function DashboardPage() {
             />
           ) : (
             <Card padding="lg" className="text-center">
-              <p className="text-gray-500 mb-4">No intake requests yet</p>
+              <p className="text-[#6B7280] mb-4">No intake requests yet</p>
               <Link
                 href="/intake"
-                className="text-kpmg-blue hover:underline text-sm font-medium"
+                className="text-[#00338D] hover:underline text-sm font-medium"
               >
                 Create your first request
               </Link>
@@ -240,7 +237,7 @@ export default function DashboardPage() {
         {/* Drafts */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[15px] font-semibold text-gray-900 tracking-[-0.01em]">
+            <h2 className="text-[15px] font-semibold text-[#111827] tracking-[-0.015em]">
               Drafts in Progress
             </h2>
           </div>
@@ -251,11 +248,9 @@ export default function DashboardPage() {
                   key: 'name',
                   label: 'Name',
                   render: (value, row) => (
-                    <div>
-                      <p className="font-medium text-gray-900">
-                        {String((value as string) || (row as Record<string, unknown>).title || '')}
-                      </p>
-                    </div>
+                    <span className="font-medium text-[#111827]">
+                      {String((value as string) || (row as Record<string, unknown>).title || '')}
+                    </span>
                   ),
                 },
                 {
@@ -279,17 +274,17 @@ export default function DashboardPage() {
             />
           ) : (
             <Card padding="lg" className="text-center">
-              <p className="text-gray-500 mb-4">No drafts in progress</p>
+              <p className="text-[#6B7280] mb-4">No drafts in progress</p>
               <div className="flex justify-center gap-4">
                 <Link
                   href="/contract-redliner"
-                  className="text-kpmg-blue hover:underline text-sm font-medium"
+                  className="text-[#00338D] hover:underline text-sm font-medium"
                 >
                   Upload a contract
                 </Link>
                 <Link
                   href="/rfp-generator"
-                  className="text-kpmg-blue hover:underline text-sm font-medium"
+                  className="text-[#00338D] hover:underline text-sm font-medium"
                 >
                   Generate an RFP
                 </Link>

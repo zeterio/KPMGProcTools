@@ -23,7 +23,6 @@ import { MessageContent, DraftRfp } from '@/types';
 import { formatCurrency, formatDate } from '@/lib/design-system';
 import { cn } from '@/lib/utils';
 import { downloadFile } from '@/lib/utils';
-import { registerAction, ActionResult } from '@/lib/actions';
 
 export default function RfpGeneratorPage() {
   const [input, setInput] = useState('');
@@ -41,42 +40,6 @@ export default function RfpGeneratorPage() {
   }, [setCurrentAgent]);
 
   const currentMessages = messages.rfp;
-
-  // Register actions for Commander
-  useEffect(() => {
-    const cleanups = [
-      registerAction('createRfpDraft', async (payload): Promise<ActionResult> => {
-        try {
-          const rfp = createRfp({
-            title: String(payload.title || 'New RFP'),
-            category: String(payload.category || 'Technology'),
-            scope: String(payload.scope || ''),
-            timeline: Number(payload.timeline || 30),
-            budget: Number(payload.budget || 0),
-            requirements: Array.isArray(payload.requirements) ? payload.requirements as string[] : [],
-            sections: [],
-            evaluationCriteria: [],
-          });
-          
-          toast.success(`RFP "${rfp.title}" created!`);
-          setPreviewRfp(rfp);
-          
-          return {
-            success: true,
-            message: `Created RFP draft "${rfp.title}" with ID ${rfp.id}`,
-            data: rfp,
-          };
-        } catch (error) {
-          return {
-            success: false,
-            message: error instanceof Error ? error.message : 'Failed to create RFP',
-          };
-        }
-      }),
-    ];
-
-    return () => cleanups.forEach(cleanup => cleanup());
-  }, [createRfp, toast]);
 
   const { isLoading, sendMessage: sendAIMessage } = useAIChat({
     agent: 'rfp',

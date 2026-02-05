@@ -21,7 +21,6 @@ import { useAIChat } from '@/lib/ai/useChat';
 import { MessageContent } from '@/types';
 import { formatCurrency, formatDate } from '@/lib/design-system';
 import { cn } from '@/lib/utils';
-import { registerAction, ActionResult } from '@/lib/actions';
 
 export default function IntakePage() {
   const [input, setInput] = useState('');
@@ -38,41 +37,6 @@ export default function IntakePage() {
   }, [setCurrentAgent]);
 
   const currentMessages = messages.intake;
-
-  // Register actions for Commander
-  useEffect(() => {
-    const cleanups = [
-      registerAction('createIntakeRequest', async (payload): Promise<ActionResult> => {
-        try {
-          const request = createRequest({
-            title: String(payload.title || 'New Request'),
-            description: String(payload.description || ''),
-            category: String(payload.category || 'Technology'),
-            requestor: String(payload.requestor || 'Current User'),
-            department: String(payload.department || 'Operations'),
-            budget: Number(payload.budget || 0),
-            currency: String(payload.currency || 'USD'),
-            urgency: (payload.urgency as 'low' | 'medium' | 'high' | 'critical') || 'medium',
-          });
-          
-          toast.success(`Request "${request.title}" created!`);
-          
-          return {
-            success: true,
-            message: `Created intake request "${request.title}" with ID ${request.id}`,
-            data: request,
-          };
-        } catch (error) {
-          return {
-            success: false,
-            message: error instanceof Error ? error.message : 'Failed to create request',
-          };
-        }
-      }),
-    ];
-
-    return () => cleanups.forEach(cleanup => cleanup());
-  }, [createRequest, toast]);
 
   // AI Chat hook
   const { isLoading, sendMessage: sendAIMessage } = useAIChat({

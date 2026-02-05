@@ -1,15 +1,15 @@
 // ==========================================
 // KPMG Design System - Animation Presets & Utilities
-// Apple-Grade Professional Motion
+// Premium Production-Grade Motion
 // ==========================================
 
 import { Variants, Transition } from 'framer-motion';
 
 // ==========================================
-// Timing Constants - Professional & Confident
+// Timing Constants - Fast & Snappy
 // ==========================================
 
-// Apple-style easing functions
+// Premium easing functions
 export const easing = {
   // Smooth deceleration - for elements entering
   outExpo: [0.16, 1, 0.3, 1] as const,
@@ -19,16 +19,17 @@ export const easing = {
   outQuart: [0.25, 1, 0.5, 1] as const,
   // Subtle spring - for interactive elements
   spring: [0.34, 1.56, 0.64, 1] as const,
-  // Standard smooth
+  // Standard smooth - default for most interactions
   smooth: [0.4, 0, 0.2, 1] as const,
 } as const;
 
-// Duration presets (in seconds)
+// Duration presets (in seconds) - Faster, snappier
 export const duration = {
+  instant: 0.1,
   fast: 0.15,
-  normal: 0.25,
-  slow: 0.35,
-  slower: 0.5,
+  normal: 0.2,
+  slow: 0.3,
+  slower: 0.4,
 } as const;
 
 // ==========================================
@@ -118,57 +119,57 @@ export const scaleIn: Variants = {
   }
 };
 
-// Stagger container - Refined timing
+// Stagger container - Fast timing
 export const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.05
+      staggerChildren: 0.04,
+      delayChildren: 0.02
     }
   }
 };
 
 export const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 6 },
+  hidden: { opacity: 0, y: 4 },
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: duration.normal, ease: easing.outExpo }
+    transition: { duration: duration.fast, ease: easing.smooth }
   }
 };
 
-// Card hover animation - Subtle & Professional (no scale)
+// Card hover animation - Premium multi-layered shadows
 export const cardHover: Variants = {
   initial: { 
-    boxShadow: '0 2px 8px rgba(0, 51, 141, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)'
+    boxShadow: '0 0 0 1px rgba(0,51,141,0.02), 0 1px 2px rgba(0,0,0,0.02), 0 4px 8px rgba(0,51,141,0.04), 0 12px 24px rgba(0,51,141,0.06)'
   },
   hover: { 
-    boxShadow: '0 8px 32px rgba(0, 51, 141, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06)',
-    transition: { duration: duration.normal, ease: easing.outExpo }
+    boxShadow: '0 0 0 1px rgba(0,51,141,0.04), 0 2px 4px rgba(0,0,0,0.02), 0 8px 16px rgba(0,51,141,0.06), 0 24px 48px rgba(0,51,141,0.08)',
+    transition: { duration: duration.normal, ease: easing.smooth }
   },
   tap: { 
-    boxShadow: '0 4px 16px rgba(0, 51, 141, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04)',
-    transition: { duration: duration.fast }
+    boxShadow: '0 0 0 1px rgba(0,51,141,0.02), 0 1px 2px rgba(0,0,0,0.02), 0 4px 8px rgba(0,51,141,0.04), 0 12px 24px rgba(0,51,141,0.06)',
+    transition: { duration: duration.instant }
   }
 };
 
-// Interactive card with subtle lift
+// Interactive card with subtle lift - Premium
 export const cardInteractive: Variants = {
   initial: { 
     y: 0,
-    boxShadow: '0 2px 8px rgba(0, 51, 141, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)'
+    boxShadow: '0 0 0 1px rgba(0,51,141,0.02), 0 1px 2px rgba(0,0,0,0.02), 0 4px 8px rgba(0,51,141,0.04), 0 12px 24px rgba(0,51,141,0.06)'
   },
   hover: { 
-    y: -2,
-    boxShadow: '0 12px 40px rgba(0, 51, 141, 0.14), 0 4px 16px rgba(0, 0, 0, 0.06)',
-    transition: { duration: duration.normal, ease: easing.outExpo }
+    y: -1,
+    boxShadow: '0 0 0 1px rgba(0,51,141,0.04), 0 2px 4px rgba(0,0,0,0.02), 0 8px 16px rgba(0,51,141,0.06), 0 24px 48px rgba(0,51,141,0.08)',
+    transition: { duration: duration.normal, ease: easing.smooth }
   },
   tap: { 
     y: 0,
-    boxShadow: '0 4px 16px rgba(0, 51, 141, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04)',
-    transition: { duration: duration.fast }
+    boxShadow: '0 0 0 1px rgba(0,51,141,0.02), 0 1px 2px rgba(0,0,0,0.02), 0 4px 8px rgba(0,51,141,0.04), 0 12px 24px rgba(0,51,141,0.06)',
+    transition: { duration: duration.instant }
   }
 };
 

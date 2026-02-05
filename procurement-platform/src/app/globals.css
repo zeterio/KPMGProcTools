@@ -56,20 +56,46 @@
   --card-background: #FFFFFF;
   
   /* ==========================================
-     Apple-Style Shadow System
+     Premium Multi-Layered Shadow System
      ========================================== */
   --shadow-subtle: 0 1px 2px rgba(0, 51, 141, 0.03);
   --shadow-sm: 0 1px 3px rgba(0, 51, 141, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-card: 0 2px 8px rgba(0, 51, 141, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  
+  /* Premium card shadow - multi-layered with KPMG blue tint */
+  --shadow-card: 
+    0 0 0 1px rgba(0, 51, 141, 0.02),
+    0 1px 2px rgba(0, 0, 0, 0.02),
+    0 4px 8px rgba(0, 51, 141, 0.04),
+    0 12px 24px rgba(0, 51, 141, 0.06);
+  
+  /* Card hover shadow */
+  --shadow-card-hover: 
+    0 0 0 1px rgba(0, 51, 141, 0.04),
+    0 2px 4px rgba(0, 0, 0, 0.02),
+    0 8px 16px rgba(0, 51, 141, 0.06),
+    0 24px 48px rgba(0, 51, 141, 0.08);
+  
   --shadow-md: 0 4px 12px rgba(0, 51, 141, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
-  --shadow-elevated: 0 8px 32px rgba(0, 51, 141, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 
+    0 0 0 1px rgba(0, 51, 141, 0.02),
+    0 2px 4px rgba(0, 0, 0, 0.02),
+    0 8px 16px rgba(0, 51, 141, 0.06),
+    0 24px 48px rgba(0, 51, 141, 0.08);
   --shadow-lg: 0 12px 40px rgba(0, 51, 141, 0.14), 0 4px 16px rgba(0, 0, 0, 0.06);
   --shadow-xl: 0 20px 50px rgba(0, 51, 141, 0.18), 0 8px 24px rgba(0, 0, 0, 0.08);
   --shadow-modal: 0 24px 80px rgba(0, 51, 141, 0.24), 0 12px 32px rgba(0, 0, 0, 0.12);
   
+  /* Button shadows */
+  --shadow-button: 0 1px 2px rgba(0, 51, 141, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-button-hover: 0 2px 8px rgba(0, 51, 141, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-button-active: 0 1px 2px rgba(0, 51, 141, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  
   /* Inner shadows for depth */
   --shadow-inner-subtle: inset 0 1px 2px rgba(0, 51, 141, 0.04);
   --shadow-inner-focus: inset 0 0 0 1px rgba(0, 51, 141, 0.1);
+  
+  /* Focus ring */
+  --shadow-focus-ring: 0 0 0 3px rgba(0, 51, 141, 0.1), 0 1px 2px rgba(0, 0, 0, 0.05);
   
   /* Glow effects */
   --glow-blue: 0 0 20px rgba(0, 51, 141, 0.15);
@@ -168,8 +194,8 @@
   --color-foreground-secondary: var(--foreground-secondary);
   --color-card: var(--card-background);
   
-  /* Fonts */
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Fonts - Premium Inter family */
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -733,4 +759,105 @@ a:focus-visible {
 .nav-item.active {
   background: rgba(255, 255, 255, 0.8);
   box-shadow: 0 2px 8px rgba(0, 51, 141, 0.06);
+}
+
+/* ==========================================
+   Premium Card System
+   ========================================== */
+
+/* Premium solid card - production-grade */
+.premium-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 51, 141, 0.06);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  border-color: rgba(0, 51, 141, 0.1);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+/* Metric card with left accent */
+.metric-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 51, 141, 0.06);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--kpmg-blue);
+}
+
+.metric-card.accent-teal::before {
+  background: var(--kpmg-teal);
+}
+
+.metric-card.accent-violet::before {
+  background: var(--kpmg-violet);
+}
+
+.metric-card.accent-magenta::before {
+  background: var(--kpmg-magenta);
+}
+
+/* Premium metric number styling */
+.metric-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.03em;
+  font-feature-settings: "tnum" 1;
+  line-height: 1;
+}
+
+/* Premium icon container */
+.icon-container {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-container:hover {
+  transform: scale(1.05);
+}
+
+.icon-container.blue {
+  background: linear-gradient(135deg, rgba(0, 51, 141, 0.12) 0%, rgba(0, 51, 141, 0.04) 100%);
+  color: #00338D;
+}
+
+.icon-container.teal {
+  background: linear-gradient(135deg, rgba(0, 163, 161, 0.12) 0%, rgba(0, 163, 161, 0.04) 100%);
+  color: #00A3A1;
+}
+
+.icon-container.violet {
+  background: linear-gradient(135deg, rgba(72, 54, 152, 0.12) 0%, rgba(72, 54, 152, 0.04) 100%);
+  color: #483698;
+}
+
+.icon-container.magenta {
+  background: linear-gradient(135deg, rgba(125, 34, 72, 0.12) 0%, rgba(125, 34, 72, 0.04) 100%);
+  color: #7D2248;
+}
+
+/* Tabular numbers for data */
+.tabular-nums {
+  font-feature-settings: "tnum" 1;
 }

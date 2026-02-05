@@ -1,6 +1,6 @@
 // UI Components - KPMG Procurement Platform
 export { Button } from './Button';
-export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './Card';
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardMetric } from './Card';
 export { Input, Textarea } from './Input';
 export { Select } from './Select';
 export { Badge, StatusBadge } from './Badge';

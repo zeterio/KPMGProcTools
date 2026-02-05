@@ -2,7 +2,6 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
@@ -26,27 +25,27 @@ const navItems: NavItem[] = [
   {
     label: 'Dashboard',
     href: '/',
-    icon: <LayoutDashboard className="w-[18px] h-[18px]" />,
+    icon: <LayoutDashboard className="w-[18px] h-[18px]" strokeWidth={1.75} />,
   },
   {
     label: 'Intake Agent',
     href: '/intake',
-    icon: <FileInput className="w-[18px] h-[18px]" />,
+    icon: <FileInput className="w-[18px] h-[18px]" strokeWidth={1.75} />,
   },
   {
     label: 'Contract Redliner',
     href: '/contract-redliner',
-    icon: <FileEdit className="w-[18px] h-[18px]" />,
+    icon: <FileEdit className="w-[18px] h-[18px]" strokeWidth={1.75} />,
   },
   {
     label: 'RFP Generator',
     href: '/rfp-generator',
-    icon: <FileText className="w-[18px] h-[18px]" />,
+    icon: <FileText className="w-[18px] h-[18px]" strokeWidth={1.75} />,
   },
   {
     label: 'Obligations',
     href: '/obligations',
-    icon: <ClipboardCheck className="w-[18px] h-[18px]" />,
+    icon: <ClipboardCheck className="w-[18px] h-[18px]" strokeWidth={1.75} />,
   },
 ];
 
@@ -54,12 +53,12 @@ const bottomNavItems: NavItem[] = [
   {
     label: 'Analytics',
     href: '/analytics',
-    icon: <BarChart3 className="w-[18px] h-[18px]" />,
+    icon: <BarChart3 className="w-[18px] h-[18px]" strokeWidth={1.75} />,
   },
   {
     label: 'Configuration',
     href: '/config',
-    icon: <Settings className="w-[18px] h-[18px]" />,
+    icon: <Settings className="w-[18px] h-[18px]" strokeWidth={1.75} />,
   },
 ];
 
@@ -68,43 +67,20 @@ export function NavMenu() {
 
   return (
     <nav className={cn(
-      'fixed left-0 top-0 h-full w-64 flex flex-col z-40',
-      'bg-white/75 backdrop-blur-[24px] backdrop-saturate-[180%]',
-      'border-r border-white/60',
-      'shadow-[4px_0_24px_rgba(0,51,141,0.03)]'
+      'fixed left-0 top-[60px] h-[calc(100vh-60px)] w-64 flex flex-col z-40',
+      'bg-white',
+      'border-r border-gray-200/80'
     )}>
-      {/* Logo */}
-      <div className="p-5 border-b border-gray-100/60">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 flex items-center justify-center">
-            <Image
-              src="/kpmg-logo.png"
-              alt="KPMG"
-              width={40}
-              height={40}
-              className="object-contain"
-              priority
-            />
-          </div>
-          <div>
-            <h1 className="text-[15px] font-bold text-kpmg-blue tracking-tight">
-              Procurement AI
-            </h1>
-            <p className="text-[11px] text-gray-500 font-medium">
-              Powered by KPMG
-            </p>
-          </div>
-        </Link>
-      </div>
-
       {/* Main Navigation */}
-      <div className="flex-1 overflow-y-auto py-5 compact-scrollbar">
-        <div className="px-4 mb-3">
-          <p className="px-2 text-[10px] font-semibold text-gray-400 uppercase tracking-[0.08em]">
+      <div className="flex-1 overflow-y-auto py-6 compact-scrollbar">
+        {/* Section Label */}
+        <div className="px-5 mb-3">
+          <p className="text-[10px] font-semibold text-[#00338D]/50 uppercase tracking-[0.1em]">
             AI Agents
           </p>
         </div>
-        <ul className="space-y-0.5 px-3">
+        
+        <ul className="space-y-1 px-3">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -112,42 +88,53 @@ export function NavMenu() {
                 <Link
                   href={item.href}
                   className={cn(
-                    'relative flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium',
-                    'transition-all duration-200 ease-out',
+                    'relative flex items-center gap-3.5 h-11 px-3 rounded-lg font-medium',
+                    'transition-all duration-150 ease-out',
                     isActive
-                      ? 'text-kpmg-blue'
-                      : 'text-gray-600 hover:text-kpmg-blue hover:bg-white/60'
+                      ? 'text-[#00338D] bg-white'
+                      : 'text-gray-600 hover:text-[#00338D] hover:bg-[#F0F4FA]'
                   )}
                 >
+                  {/* Left accent bar for active state */}
                   {isActive && (
                     <motion.div
-                      layoutId="activeNav"
+                      layoutId="activeNavAccent"
+                      className="absolute left-0 top-2 bottom-2 w-[3px] bg-[#00338D] rounded-r-full"
+                      transition={{ 
+                        type: 'spring', 
+                        bounce: 0.2, 
+                        duration: 0.4 
+                      }}
+                    />
+                  )}
+                  
+                  {/* Active background */}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavBg"
                       className={cn(
-                        'absolute inset-0 rounded-xl',
-                        'bg-white/90',
-                        'border border-white/80',
-                        'shadow-[0_2px_8px_rgba(0,51,141,0.06)]'
+                        'absolute inset-0 rounded-lg',
+                        'bg-white',
+                        'shadow-[0_1px_3px_rgba(0,51,141,0.08),0_1px_2px_rgba(0,0,0,0.04)]'
                       )}
                       transition={{ 
                         type: 'spring', 
                         bounce: 0.15, 
-                        duration: 0.5 
+                        duration: 0.4 
                       }}
                     />
                   )}
-                  <span className={cn(
-                    'relative z-10 transition-transform duration-200',
-                    isActive && 'text-kpmg-blue'
-                  )}>
+                  
+                  <span className="relative z-10">
                     {item.icon}
                   </span>
-                  <span className="relative z-10 text-[13px]">{item.label}</span>
+                  <span className="relative z-10 text-[13px] font-medium">{item.label}</span>
                   {item.badge && (
                     <span className={cn(
                       'relative z-10 ml-auto px-2 py-0.5',
                       'text-[10px] font-semibold',
-                      'bg-gradient-to-r from-kpmg-blue to-kpmg-light-blue text-white',
-                      'rounded-full shadow-sm'
+                      'bg-[#00338D] text-white',
+                      'rounded-full'
                     )}>
                       {item.badge}
                     </span>
@@ -160,8 +147,15 @@ export function NavMenu() {
       </div>
 
       {/* Bottom Navigation */}
-      <div className="border-t border-gray-100/60 py-4">
-        <ul className="space-y-0.5 px-3">
+      <div className="border-t border-gray-100 py-4">
+        {/* Section Label */}
+        <div className="px-5 mb-3">
+          <p className="text-[10px] font-semibold text-[#00338D]/50 uppercase tracking-[0.1em]">
+            System
+          </p>
+        </div>
+        
+        <ul className="space-y-1 px-3">
           {bottomNavItems.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -169,15 +163,18 @@ export function NavMenu() {
                 <Link
                   href={item.href}
                   className={cn(
-                    'relative flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium',
-                    'transition-all duration-200 ease-out',
+                    'relative flex items-center gap-3.5 h-11 px-3 rounded-lg font-medium',
+                    'transition-all duration-150 ease-out',
                     isActive
-                      ? 'text-kpmg-blue bg-white/80 shadow-[0_2px_8px_rgba(0,51,141,0.06)]'
-                      : 'text-gray-500 hover:text-kpmg-blue hover:bg-white/60'
+                      ? 'text-[#00338D] bg-white shadow-[0_1px_3px_rgba(0,51,141,0.08)]'
+                      : 'text-gray-500 hover:text-[#00338D] hover:bg-[#F0F4FA]'
                   )}
                 >
-                  <span>{item.icon}</span>
-                  <span className="text-[13px]">{item.label}</span>
+                  {isActive && (
+                    <div className="absolute left-0 top-2 bottom-2 w-[3px] bg-[#00338D] rounded-r-full" />
+                  )}
+                  <span className="relative z-10">{item.icon}</span>
+                  <span className="relative z-10 text-[13px] font-medium">{item.label}</span>
                 </Link>
               </li>
             );
@@ -185,24 +182,14 @@ export function NavMenu() {
         </ul>
       </div>
 
-      {/* Commander Hint */}
-      <div className="px-4 py-3 border-t border-gray-100/60 bg-gradient-to-r from-kpmg-blue/5 to-transparent">
-        <div className="flex items-center gap-2 text-[11px] text-gray-500">
-          <kbd className="px-1.5 py-0.5 bg-white/80 rounded text-[10px] font-mono shadow-sm border border-gray-200/50">
-            ⌘K
-          </kbd>
-          <span>Open Commander</span>
-        </div>
-      </div>
-
-      {/* Version */}
-      <div className="px-5 py-4 border-t border-gray-100/60 bg-white/40">
+      {/* Version Footer */}
+      <div className="px-5 py-4 border-t border-gray-100 bg-gray-50/50">
         <div className="flex items-center justify-between">
           <p className="text-[10px] text-gray-400 font-medium">Version 1.0.0</p>
           <span className={cn(
             'px-2 py-0.5 text-[9px] font-semibold',
-            'bg-white/80 text-kpmg-blue',
-            'rounded-full shadow-sm'
+            'bg-[#00338D]/10 text-[#00338D]',
+            'rounded-full'
           )}>
             Beta
           </span>

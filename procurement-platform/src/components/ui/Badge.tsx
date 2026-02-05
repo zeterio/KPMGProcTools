@@ -21,33 +21,33 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   dot?: boolean;
 }
 
-// Apple-grade badge variants with KPMG blue theming
+// Premium badge variants with subtle colors and borders
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-gray-100 text-gray-700 ring-1 ring-gray-200/50',
-  primary: 'bg-gradient-to-b from-kpmg-blue-600 to-kpmg-blue text-white shadow-sm',
-  secondary: 'bg-kpmg-blue-50 text-kpmg-blue ring-1 ring-kpmg-blue-200/50',
-  success: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/50',
-  warning: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200/50',
-  error: 'bg-red-50 text-red-700 ring-1 ring-red-200/50',
-  info: 'bg-kpmg-blue-50 text-kpmg-blue-600 ring-1 ring-kpmg-blue-200/50',
-  outline: 'bg-transparent border border-gray-300 text-gray-600',
+  default: 'bg-[#F3F4F6] text-[#374151] border border-[#E5E7EB]',
+  primary: 'bg-[#00338D] text-white',
+  secondary: 'bg-[#F0F4FA] text-[#00338D] border border-[#C7D7EE]',
+  success: 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]',
+  warning: 'bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]',
+  error: 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]',
+  info: 'bg-[#F0F4FA] text-[#00338D] border border-[#C7D7EE]',
+  outline: 'bg-transparent border border-[#D1D5DB] text-[#4B5563]',
 };
 
 const sizeStyles: Record<BadgeSize, string> = {
-  sm: 'px-2 py-0.5 text-[11px]',
-  md: 'px-2.5 py-0.5 text-xs',
-  lg: 'px-3 py-1 text-sm',
+  sm: 'px-2 py-[3px] text-[11px]',
+  md: 'px-2.5 py-[3px] text-[12px]',
+  lg: 'px-3 py-1 text-[13px]',
 };
 
 const dotColors: Record<BadgeVariant, string> = {
-  default: 'bg-gray-400',
+  default: 'bg-[#9CA3AF]',
   primary: 'bg-white',
-  secondary: 'bg-kpmg-blue',
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  error: 'bg-red-500',
-  info: 'bg-kpmg-blue-500',
-  outline: 'bg-gray-500',
+  secondary: 'bg-[#00338D]',
+  success: 'bg-[#10B981]',
+  warning: 'bg-[#F59E0B]',
+  error: 'bg-[#EF4444]',
+  info: 'bg-[#00338D]',
+  outline: 'bg-[#6B7280]',
 };
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
@@ -56,7 +56,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
       <span
         ref={ref}
         className={cn(
-          'inline-flex items-center font-medium rounded-full tracking-wide',
+          'inline-flex items-center font-semibold rounded-md tracking-[0.02em]',
           variantStyles[variant],
           sizeStyles[size],
           className
@@ -66,7 +66,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
         {dot && (
           <span
             className={cn(
-              'w-1.5 h-1.5 rounded-full mr-1.5 flex-shrink-0',
+              'w-[6px] h-[6px] rounded-full mr-1.5 flex-shrink-0',
               dotColors[variant]
             )}
           />
